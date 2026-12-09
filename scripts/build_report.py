@@ -178,7 +178,7 @@ class Ledger(TableOfContents):
             self.addEntry(*stuff)
 
 
-def make_pdf(path, blocks, meta, revision, author, ident, access):
+def make_pdf(out, blocks, meta, revision, author, ident, access):
     fonts = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts'
     for suffix, fname in [('', 'times.ttf'), ('-Bold', 'timesbd.ttf'), ('-Italic', 'timesi.ttf'), ('-BoldItalic', 'timesbi.ttf')]:
         pdfmetrics.registerFont(TTFont('TNR' + suffix, str(fonts / fname)))
@@ -204,6 +204,7 @@ def make_pdf(path, blocks, meta, revision, author, ident, access):
     note = style('note', fontSize=10, leading=12, spaceBefore=4, spaceAfter=10)
     cell = style('cell', fontSize=10, leading=12, spaceAfter=0)
     natural = style('nature', leftIndent=width / 2, alignment=TA_JUSTIFY)
+    codeline = style('codeline', leftIndent=1.25 * cm, fontSize=11, leading=13, spaceAfter=4)
     link_style = style('linkline', alignment=TA_JUSTIFY, leftIndent=1.25 * cm, spaceAfter=4, fontSize=11, leading=13)
     toc = TableOfContents(dotsMinLevel=0)
     toc.levelStyles = [style('t1', fontName='TNR-Bold', leading=16, rightIndent=22),
@@ -277,7 +278,7 @@ def make_pdf(path, blocks, meta, revision, author, ident, access):
             p.toc_entry = {'h1': 0, 'h2': 1, 'h3': 2}[kind], label, f'sec-{n}'
             story.append(p)
         elif kind == 'p':
-            story.append(Paragraph(tagged(val), body))
+            story.append(Paragraph(tagged(val), codeline if val.startswith('`') else body))
         elif kind == 'quote':
             story.append(Paragraph(tagged(val), quote))
         elif kind == 'pagebreak':
@@ -325,7 +326,7 @@ def make_pdf(path, blocks, meta, revision, author, ident, access):
     for key, value in id_fields(author, ident, access, meta, revision):
         story.append(Paragraph('<b>' + escape(key) + ':</b> ' + tagged(value), ref))
 
-    doc = Report(str(path), pagesize=A4, title=TITLE, author=author, subject=SPRINT)
+    doc = Report(str(out), pagesize=A4, title=TITLE, author=author, subject=SPRINT)
     frame = lambda: Frame(left, bottom, width, H - top - bottom, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     doc.addPageTemplates([PageTemplate('front', [frame()], onPage=front), PageTemplate('main', [frame()], onPage=main)])
     doc.multiBuild(story)
@@ -378,7 +379,7 @@ def runs(par, text, size=None):
             r.font.size = Pt(size)
 
 
-def make_word(path, blocks, meta, revision, author, ident, access):
+def make_word(out, blocks, meta, revision, author, ident, access):
     d = Document()
     d.core_properties.author, d.core_properties.title, d.core_properties.subject = author, TITLE, SPRINT
     for key in ['Normal', 'Title', 'Heading 1', 'Heading 2', 'Heading 3', 'Caption']:
@@ -502,7 +503,7 @@ def make_word(path, blocks, meta, revision, author, ident, access):
         p = para(align=left)
         p.add_run(k + ': ').bold = True
         runs(p, v)
-    d.save(path)
+    d.save(out)
 
 
 def main():

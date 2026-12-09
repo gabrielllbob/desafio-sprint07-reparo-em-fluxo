@@ -136,7 +136,7 @@ O gateway mantém as tabelas `requests`, `request_events` e `tickets`. O serviç
 
 # 5 DEMONSTRAÇÃO NO NAVEGADOR
 
-O teste da Figura 5 mostra a consulta sobre o reinício do leitor do caixa CX-003, com a pergunta “Qual é a política para reiniciar o leitor do caixa?”, feita pela interface com o modelo ONNX real. O painel registrou HTTP 201, estado Respondido, uma fonte (PROC-001 v1.0) e nenhum registro de manutenção. A resposta, sustentada pela fonte, informa o limite de dois reinícios por turno. O provedor visível é o Qwen2.5 0,5B ONNX local. A diferença entre o recebimento e a resposta da IA foi de cerca de 11 s na trilha, o que é uma observação isolada, sem valor de mediana nem de nível de serviço.
+O teste da Figura 4 mostra a consulta sobre o reinício do leitor do caixa CX-003, com a pergunta “Qual é a política para reiniciar o leitor do caixa?”, feita pela interface com o modelo ONNX real. O painel registrou HTTP 201, estado Respondido, uma fonte (PROC-001 v1.0) e nenhum registro de manutenção. A resposta, sustentada pela fonte, informa o limite de dois reinícios por turno. O provedor visível é o Qwen2.5 0,5B ONNX local. A diferença entre o recebimento e a resposta da IA foi de cerca de 11 s na trilha, o que é uma observação isolada, sem valor de mediana nem de nível de serviço.
 
 @figure|docs/assets/screenshots/01-politica-onnx.png|Consulta real ao modelo local, com resposta, fonte e eventos|Captura do teste do autor, 9 dez. 2026. Identificadores operacionais cobertos por tarjas.
 
