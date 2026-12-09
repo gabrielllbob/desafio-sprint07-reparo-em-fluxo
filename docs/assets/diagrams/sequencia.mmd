@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor U as Colaborador
+  participant F as Angular
+  participant G as Gateway .NET
+  participant P as FastAPI
+  participant D as SQLite
+  U->>F: Pergunta e código do equipamento
+  F->>G: POST /api/requests · JWT · chave de idempotência
+  G->>D: Verificar requisição e atendimento existente
+  G->>P: Consultar procedimento e gerar resposta
+  opt Falha transitória
+    G->>P: Retentativa limitada
+  end
+  P-->>G: Resposta, fontes e sinal de revisão
+  G->>D: Persistir interação e eventos#59; encaminhar quando aplicável
+  G-->>F: Estado e protocolo quando aplicável
+  F-->>U: Resposta com fonte e linha do tempo

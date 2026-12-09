@@ -1,0 +1,8 @@
+# Runtime do serviço de IA (Python 3.13, CPU). Versões fixadas e testadas localmente.
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+httpx==0.28.1
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.23.3

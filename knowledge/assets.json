@@ -1,0 +1,86 @@
+{
+  "schema": "reparo.assets/v1",
+  "note": "Registro sintético de equipamentos da loja Vértice 0042; somente leitura para o serviço de IA.",
+  "assets": [
+    {
+      "id": "CX-001",
+      "type": "CX",
+      "description": "Caixa 1 — leitor de mesa",
+      "status": "operational",
+      "last_check": "2026-12-06T08:10:00-03:00",
+      "notes": "Sem ocorrências no turno."
+    },
+    {
+      "id": "CX-002",
+      "type": "CX",
+      "description": "Caixa 2 — leitor de mesa",
+      "status": "operational",
+      "last_check": "2026-12-06T08:12:00-03:00",
+      "notes": "Sem ocorrências no turno."
+    },
+    {
+      "id": "CX-003",
+      "type": "CX",
+      "description": "Caixa 3 — leitor de mesa",
+      "status": "fault",
+      "last_check": "2026-12-06T09:40:00-03:00",
+      "notes": "Leitor sem leitura após 2 reinícios registrados no turno."
+    },
+    {
+      "id": "CX-004",
+      "type": "CX",
+      "description": "Caixa 4 — leitor de mesa",
+      "status": "operational",
+      "last_check": "2026-12-06T08:15:00-03:00",
+      "notes": "Sem ocorrências no turno."
+    },
+    {
+      "id": "TEF-002",
+      "type": "TEF",
+      "description": "Pinpad do caixa 2",
+      "status": "degraded",
+      "last_check": "2026-12-06T09:05:00-03:00",
+      "notes": "Uma perda de comunicação registrada; voltou após reinício do software."
+    },
+    {
+      "id": "IMP-001",
+      "type": "IMP",
+      "description": "Impressora de etiquetas de gôndola — mercearia",
+      "status": "operational",
+      "last_check": "2026-12-06T07:50:00-03:00",
+      "notes": "Bobina trocada às 07h40."
+    },
+    {
+      "id": "BAL-001",
+      "type": "BAL",
+      "description": "Balança de frios",
+      "status": "operational",
+      "last_check": "2026-12-06T07:30:00-03:00",
+      "notes": "Lacre íntegro."
+    },
+    {
+      "id": "REF-001",
+      "type": "REF",
+      "description": "Expositor refrigerado de laticínios",
+      "status": "fault",
+      "last_check": "2026-12-06T10:05:00-03:00",
+      "notes": "Temperatura de 9 °C há 40 minutos."
+    },
+    {
+      "id": "TCP-001",
+      "type": "TCP",
+      "description": "Terminal de consulta de preço — corredor 5",
+      "status": "operational",
+      "last_check": "2026-12-06T08:00:00-03:00",
+      "notes": "Sem ocorrências."
+    },
+    {
+      "id": "AFT-001",
+      "type": "AFT",
+      "description": "Portal antifurto da saída principal",
+      "status": "operational",
+      "last_check": "2026-12-06T08:00:00-03:00",
+      "notes": "Sem ocorrências."
+    }
+  ]
+}

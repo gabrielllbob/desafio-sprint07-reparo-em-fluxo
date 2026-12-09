@@ -1,0 +1,98 @@
+{
+  "schema": "reparo.procedures/v1",
+  "batch_id": "catalogo-2026.12.0",
+  "published_at": "2026-12-01",
+  "author": "Manutenção Interna Vértice (dados sintéticos)",
+  "procedures": [
+    {
+      "id": "PROC-001",
+      "title": "Reinício do leitor de código de barras do caixa",
+      "version": "1.0",
+      "team": "Manutenção de Frente de Caixa",
+      "asset_types": ["CX"],
+      "keywords": ["reiniciar", "reinicio", "leitor", "scanner", "codigo de barras", "caixa", "pdv", "nao le"],
+      "text": "Quando o leitor de código de barras do caixa parar de ler, o operador pode reiniciá-lo no máximo 2 vezes por turno. Para reiniciar: desconecte o cabo USB do leitor, aguarde 10 segundos, reconecte e teste com o cartão de código de barras de teste. Não abra o leitor nem use ferramentas. Se o leitor continuar sem ler após 2 reinícios, siga o procedimento PROC-002."
+    },
+    {
+      "id": "PROC-002",
+      "title": "Falha persistente em equipamento de frente de caixa",
+      "version": "1.0",
+      "team": "Manutenção de Frente de Caixa",
+      "asset_types": ["CX", "TEF"],
+      "keywords": ["falha persistente", "continua falhando", "ja testado", "encaminhar", "chamado", "manutencao", "defeito"],
+      "text": "Se um equipamento de frente de caixa continuar falhando depois dos testes do procedimento correspondente, registre um atendimento no sistema interno de manutenção informando o código do equipamento, o sintoma e os testes já feitos. O atendimento é encaminhado à equipe de Manutenção de Frente de Caixa, com prazo de resposta de 4 horas úteis. Não envie e-mail ao fornecedor nem a contatos externos; toda comunicação ocorre pelo sistema interno. Enquanto aguarda, direcione os clientes para outro caixa."
+    },
+    {
+      "id": "PROC-003",
+      "title": "Impressora de etiquetas de gôndola com papel atolado",
+      "version": "1.0",
+      "team": "TI de Loja",
+      "asset_types": ["IMP"],
+      "keywords": ["impressora", "etiqueta", "gondola", "papel atolado", "atolou", "bobina", "impressao falhada"],
+      "text": "Se a impressora de etiquetas de gôndola atolar o papel, desligue a impressora, abra a tampa superior e retire a bobina. Remova o papel atolado puxando no sentido da saída, sem usar objetos cortantes. Recoloque a bobina com o lado térmico para cima, feche a tampa, ligue a impressora e imprima uma etiqueta de teste. Se o atolamento se repetir 3 vezes no mesmo dia, registre um atendimento para a equipe de TI de Loja."
+    },
+    {
+      "id": "PROC-004",
+      "title": "Tara e calibração da balança de frios",
+      "version": "1.0",
+      "team": "Metrologia e Balanças",
+      "asset_types": ["BAL"],
+      "keywords": ["balanca", "tara", "calibracao", "calibrar", "frios", "peso errado", "pesagem"],
+      "text": "O operador pode apenas zerar a balança e aplicar a tara com a embalagem vazia sobre o prato. A calibração da balança de frios só pode ser feita por técnico credenciado da equipe de Metrologia e Balanças; o operador nunca deve abrir a balança ou alterar o lacre. Se o peso exibido divergir do peso padrão de 1 kg em mais de 5 gramas, suspenda o uso da balança e registre um atendimento."
+    },
+    {
+      "id": "PROC-005",
+      "title": "Expositor refrigerado com temperatura acima do limite",
+      "version": "1.0",
+      "team": "Refrigeração",
+      "asset_types": ["REF"],
+      "keywords": ["expositor", "refrigerado", "geladeira", "temperatura", "quente", "acima do limite", "resfriamento"],
+      "text": "A temperatura do expositor refrigerado de laticínios deve ficar entre 2 °C e 7 °C. Se o termômetro indicar mais de 7 °C, anote a temperatura e o horário, verifique se a porta está bem fechada e se a borracha de vedação está íntegra. Se a temperatura continuar acima de 7 °C por mais de 30 minutos, transfira os produtos perecíveis para a câmara fria e registre um atendimento para a equipe de Refrigeração."
+    },
+    {
+      "id": "PROC-006",
+      "title": "Pinpad de pagamento sem comunicação",
+      "version": "1.0",
+      "team": "Manutenção de Frente de Caixa",
+      "asset_types": ["TEF"],
+      "keywords": ["pinpad", "maquininha", "cartao", "pagamento", "sem comunicacao", "tef"],
+      "text": "Se o pinpad exibir a mensagem de falta de comunicação, verifique se o cabo está bem encaixado e reinicie o software de pagamento do caixa uma única vez. Enquanto isso, ofereça ao cliente outro caixa ou outra forma de pagamento. Nunca anote número de cartão, senha ou dados do cliente em papel. Se a falha persistir após o reinício, siga o procedimento PROC-002."
+    },
+    {
+      "id": "PROC-007",
+      "title": "Gaveta de dinheiro que não abre",
+      "version": "1.0",
+      "team": "Manutenção de Frente de Caixa",
+      "asset_types": ["CX"],
+      "keywords": ["gaveta", "dinheiro", "nao abre", "travada", "troco"],
+      "text": "Se a gaveta de dinheiro não abrir ao final da venda, chame o supervisor do turno, que pode abri-la com a chave de supervisor. Não force a gaveta nem use ferramentas. Se a gaveta não abrir nem com a chave de supervisor, feche o caixa para novas vendas e registre um atendimento."
+    },
+    {
+      "id": "PROC-008",
+      "title": "Queda de energia no caixa com nobreak",
+      "version": "1.0",
+      "team": "Facilities",
+      "asset_types": ["CX"],
+      "keywords": ["energia", "queda de energia", "nobreak", "luz", "desligou", "apagao"],
+      "text": "Em queda de energia, o nobreak mantém o caixa ligado por cerca de 10 minutos. Finalize ou suspenda a venda em andamento e não reinicie o caixa repetidamente. Se a energia não voltar em 10 minutos, desligue o caixa pelo menu do sistema e avise a equipe de Facilities pelo ramal interno 4400."
+    },
+    {
+      "id": "PROC-009",
+      "title": "Limpeza do vidro do leitor de mesa",
+      "version": "1.0",
+      "team": "Manutenção de Frente de Caixa",
+      "asset_types": ["CX"],
+      "keywords": ["limpeza", "limpar", "higienizar", "vidro", "leitor de mesa", "sujo", "alcool"],
+      "text": "Limpe o vidro do leitor de mesa uma vez por turno com pano de microfibra seco. Para sujeira persistente, umedeça o pano com álcool isopropílico 70% e passe sobre o vidro com o caixa sem vendas em andamento. Nunca borrife líquido diretamente no leitor."
+    },
+    {
+      "id": "PROC-010",
+      "title": "Terminal de consulta de preço desligado ou travado",
+      "version": "1.0",
+      "team": "TI de Loja",
+      "asset_types": ["TCP"],
+      "keywords": ["terminal de consulta", "consulta de preco", "preco", "travado", "tela preta", "desligado"],
+      "text": "Se o terminal de consulta de preço estiver travado ou com tela preta, verifique se está ligado na tomada e reinicie-o pelo botão lateral, mantendo-o pressionado por 5 segundos. Se não voltar a funcionar em 5 minutos, cole o aviso padrão de equipamento em manutenção e registre um atendimento para a equipe de TI de Loja."
+    }
+  ]
+}

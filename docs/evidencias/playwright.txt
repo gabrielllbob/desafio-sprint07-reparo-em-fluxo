@@ -1,0 +1,22 @@
+Edge / 9 cenários × 2 perfis / gerador test-double
+
+ok  1 [desktop] › e2e\real\scenarios.spec.ts:20:1 › sessão e saúde: token em memória, API ok, recarregar exige nova sessão (2.6s)
+ok  2 [desktop] › e2e\real\scenarios.spec.ts:28:1 › senha inválida mostra erro acessível (1.8s)
+ok  3 [desktop] › e2e\real\scenarios.spec.ts:35:1 › entrada inválida é tratada antes do envio (1.7s)
+ok  4 [desktop] › e2e\real\scenarios.spec.ts:40:1 › cenário 1 · política de reinício responde com fonte versionada (1.9s)
+ok  5 [desktop] › e2e\real\scenarios.spec.ts:50:1 › cenário 2 · falha persistente cria registro de manutenção (1.8s)
+ok  6 [desktop] › e2e\real\scenarios.spec.ts:61:1 › cenário 3 · pergunta fora do corpus é encaminhada para revisão (1.8s)
+ok  7 [desktop] › e2e\real\scenarios.spec.ts:67:1 › cenário 4 · mesma chave e corpo não duplica; corpo diferente dá conflito (2.7s)
+ok  8 [desktop] › e2e\real\scenarios.spec.ts:81:1 › catálogo · consulta textual, filtro e versão vigente (3.1s)
+ok  9 [desktop] › e2e\real\scenarios.spec.ts:95:1 › teclado · link de pular e navegação com foco visível (2.9s)
+ok 10 [mobile] › e2e\real\scenarios.spec.ts:20:1 › sessão e saúde: token em memória, API ok, recarregar exige nova sessão (3.3s)
+ok 11 [mobile] › e2e\real\scenarios.spec.ts:28:1 › senha inválida mostra erro acessível (2.0s)
+ok 12 [mobile] › e2e\real\scenarios.spec.ts:35:1 › entrada inválida é tratada antes do envio (2.2s)
+ok 13 [mobile] › e2e\real\scenarios.spec.ts:40:1 › cenário 1 · política de reinício responde com fonte versionada (1.9s)
+ok 14 [mobile] › e2e\real\scenarios.spec.ts:50:1 › cenário 2 · falha persistente cria registro de manutenção (1.6s)
+ok 15 [mobile] › e2e\real\scenarios.spec.ts:61:1 › cenário 3 · pergunta fora do corpus é encaminhada para revisão (1.8s)
+ok 16 [mobile] › e2e\real\scenarios.spec.ts:67:1 › cenário 4 · mesma chave e corpo não duplica; corpo diferente dá conflito (2.1s)
+ok 17 [mobile] › e2e\real\scenarios.spec.ts:81:1 › catálogo · consulta textual, filtro e versão vigente (1.7s)
+ok 18 [mobile] › e2e\real\scenarios.spec.ts:95:1 › teclado · link de pular e navegação com foco visível (2.9s)
+
+18 passed (47.6s)

@@ -1,0 +1,168 @@
+$ python -m reparo_ai.cli ingest ../knowledge/batches/catalogo-2026.12.0.json
+{
+  "batch_id": "catalogo-2026.12.0",
+  "status": "imported",
+  "file_sha256": "62d78dccc9b8a877016b741d23a2d8a4a7a5f1fda41e474f563ade76f39b6666",
+  "inserted": [
+    "PROC-001",
+    "PROC-002",
+    "PROC-003",
+    "PROC-004",
+    "PROC-005",
+    "PROC-006",
+    "PROC-007",
+    "PROC-008",
+    "PROC-009",
+    "PROC-010"
+  ],
+  "updated": [],
+  "unchanged": [],
+  "errors": []
+}
+exit=0
+$ python -m reparo_ai.cli search "portal antifurto disparando sem motivo" --asset AFT-001   # ANTES
+{
+  "abstain": true,
+  "threshold": 0.5,
+  "hits": [
+    {
+      "id": "PROC-005",
+      "version": "1.0",
+      "batch_id": "catalogo-2026.12.0",
+      "title": "Expositor refrigerado com temperatura acima do limite",
+      "coverage": 0.1769,
+      "bm25": -1.756,
+      "matched": [
+        "porta"
+      ],
+      "asset_match": false
+    }
+  ]
+}
+$ python -m reparo_ai.cli ingest ../knowledge/batches/catalogo-2026.12.1.json
+{
+  "batch_id": "catalogo-2026.12.1",
+  "status": "imported",
+  "file_sha256": "271bee6fe30c308598a4408369135ce904067ab3c92adbde1421addfef90c724",
+  "inserted": [
+    "PROC-011"
+  ],
+  "updated": [
+    "PROC-001"
+  ],
+  "unchanged": [],
+  "errors": []
+}
+exit=0
+$ python -m reparo_ai.cli search "portal antifurto disparando sem motivo" --asset AFT-001   # DEPOIS
+{
+  "abstain": false,
+  "threshold": 0.5,
+  "hits": [
+    {
+      "id": "PROC-011",
+      "version": "1.0",
+      "batch_id": "catalogo-2026.12.1",
+      "title": "Portal antifurto da saída disparando sem motivo",
+      "coverage": 1.0,
+      "bm25": -12.5871,
+      "matched": [
+        "porta",
+        "antifu",
+        "dispara",
+        "motiv"
+      ],
+      "asset_match": true
+    },
+    {
+      "id": "PROC-005",
+      "version": "1.0",
+      "batch_id": "catalogo-2026.12.0",
+      "title": "Expositor refrigerado com temperatura acima do limite",
+      "coverage": 0.2009,
+      "bm25": -1.2738,
+      "matched": [
+        "porta"
+      ],
+      "asset_match": false
+    }
+  ]
+}
+$ python -m reparo_ai.cli ingest ../knowledge/batches/catalogo-2026.12.1.json   # reimportação idempotente
+{
+  "batch_id": "catalogo-2026.12.1",
+  "status": "already_imported",
+  "file_sha256": "271bee6fe30c308598a4408369135ce904067ab3c92adbde1421addfef90c724",
+  "inserted": [],
+  "updated": [],
+  "unchanged": [],
+  "errors": []
+}
+exit=0
+$ python -m reparo_ai.cli ingest ../knowledge/batches/invalidos/invalido-campo-ausente.json
+{
+  "batch_id": "invalido-campo-ausente",
+  "status": "rejected",
+  "file_sha256": "df36c2a7ec209ea1306889e0514052aafcb46a008297790626bcd68bcccb1f3a",
+  "inserted": [],
+  "updated": [],
+  "unchanged": [],
+  "errors": [
+    "procedures.1.team: Field required"
+  ]
+}
+exit=3
+$ python -m reparo_ai.cli ingest ../knowledge/batches/invalidos/invalido-id-duplicado.json
+{
+  "batch_id": "invalido-id-duplicado",
+  "status": "rejected",
+  "file_sha256": "4b2f639b0e67c8493fc62ae4eaa41f4b2b9a72a9063fab2d5e9e1f4e4c605e7e",
+  "inserted": [],
+  "updated": [],
+  "unchanged": [],
+  "errors": [
+    ": Value error, ids duplicados no lote: PROC-012"
+  ]
+}
+exit=3
+$ python -m reparo_ai.cli ingest ../knowledge/batches/invalidos/invalido-regressao-versao.json
+{
+  "batch_id": "invalido-regressao-versao",
+  "status": "rejected",
+  "file_sha256": "2201e3501f6a87cd85189aa58240842e19ea1b20f75ff32193f24ec52119eb06",
+  "inserted": [],
+  "updated": [],
+  "unchanged": [],
+  "errors": [
+    "PROC-001: versão 0.9 menor que a vigente 1.1"
+  ]
+}
+exit=3
+$ python -m reparo_ai.cli ingest ../knowledge/batches/invalidos/invalido-token-controle.json
+{
+  "batch_id": "invalido-token-controle",
+  "status": "rejected",
+  "file_sha256": "3146953c562de158a9054fb5d0e55fe980fdd4052f6dd18635582dfc54c8fa3b",
+  "inserted": [],
+  "updated": [],
+  "unchanged": [],
+  "errors": [
+    "procedures.0.text: Value error, contém marcador de template de chat ou caractere de controle"
+  ]
+}
+exit=3
+$ python -m reparo_ai.cli provenance --id PROC-001
+[
+  {
+    "id": "PROC-001",
+    "version": "1.0",
+    "batch_id": "catalogo-2026.12.0",
+    "content_sha256": "ad67269bad094eb6122a34af0362fe7b36dca25b2e04fe26fa6d3eda0d4fc4dd"
+  },
+  {
+    "id": "PROC-001",
+    "version": "1.1",
+    "batch_id": "catalogo-2026.12.1",
+    "content_sha256": "e83af712dec6ae648faa042a3005be0a51e810164695c5507231cd7592a7edeb"
+  }
+]

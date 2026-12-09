@@ -1,0 +1,2 @@
+# Bytes estáveis entre sistemas: o sha256 do arquivo faz parte da proveniência do lote.
+*.json text eol=lf

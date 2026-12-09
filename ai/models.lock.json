@@ -1,0 +1,50 @@
+{
+  "schema": "reparo.models-lock/v1",
+  "models": {
+    "qwen2.5-0.5b-instruct-onnx-q4": {
+      "repo": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+      "license": "apache-2.0 (Qwen/Qwen2.5-0.5B-Instruct)",
+      "files": {
+        "onnx/model_q4.onnx": {
+          "local_name": "model_q4.onnx",
+          "size": 786156820,
+          "sha256": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+        },
+        "tokenizer.json": {
+          "local_name": "tokenizer.json",
+          "size": 7031673,
+          "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"
+        },
+        "config.json": {
+          "local_name": "config.json",
+          "size": 678,
+          "sha256": "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5"
+        }
+      }
+    },
+    "qwen2.5-1.5b-instruct-onnx-q4": {
+      "repo": "onnx-community/Qwen2.5-1.5B-Instruct",
+      "revision": "d54957e3af1be04546436e874a60fe386041b244",
+      "license": "apache-2.0 (Qwen/Qwen2.5-1.5B-Instruct)",
+      "files": {
+        "onnx/model_q4.onnx": {
+          "local_name": "model_q4.onnx",
+          "size": 1787566590,
+          "sha256": "70c24509f760fed9a8f50391165c46a87660197028a42c4547763f1c173ddea6"
+        },
+        "tokenizer.json": {
+          "local_name": "tokenizer.json",
+          "size": 7031673,
+          "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"
+        },
+        "config.json": {
+          "local_name": "config.json",
+          "size": 809,
+          "sha256": "215eb99c4955b0c42ea9f6e0980d922c228950c5dbc09bde6dc451fbba4d21f3"
+        }
+      }
+    }
+  },
+  "default": "qwen2.5-0.5b-instruct-onnx-q4"
+}

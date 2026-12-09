@@ -1,0 +1,26 @@
+{
+  "schema": "reparo.procedures/v1",
+  "batch_id": "catalogo-2026.12.1",
+  "published_at": "2026-12-05",
+  "author": "Manutenção Interna Vértice (dados sintéticos)",
+  "procedures": [
+    {
+      "id": "PROC-001",
+      "title": "Reinício do leitor de código de barras do caixa",
+      "version": "1.1",
+      "team": "Manutenção de Frente de Caixa",
+      "asset_types": ["CX"],
+      "keywords": ["reiniciar", "reinicio", "leitor", "scanner", "codigo de barras", "caixa", "pdv", "nao le"],
+      "text": "Quando o leitor de código de barras do caixa parar de ler, o operador pode reiniciá-lo no máximo 2 vezes por turno. Para reiniciar: desconecte o cabo USB do leitor, aguarde 30 segundos, reconecte e teste com o cartão de código de barras de teste. Registre cada reinício no diário do caixa. Não abra o leitor nem use ferramentas. Se o leitor continuar sem ler após 2 reinícios, siga o procedimento PROC-002."
+    },
+    {
+      "id": "PROC-011",
+      "title": "Portal antifurto da saída disparando sem motivo",
+      "version": "1.0",
+      "team": "Prevenção de Perdas",
+      "asset_types": ["AFT"],
+      "keywords": ["portal antifurto", "antifurto", "alarme", "disparando", "saida", "etiqueta de seguranca", "rfid"],
+      "text": "Se o portal antifurto da saída disparar sem que haja produto com etiqueta de segurança ativa, peça educadamente ao cliente para passar novamente, sem revistar bolsas ou pertences. Se o portal disparar sem motivo mais de 3 vezes em 1 hora, desative o alarme sonoro pelo painel do fiscal de saída e registre um atendimento para a equipe de Prevenção de Perdas."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "reparo.procedures/v1",
+  "batch_id": "invalido-regressao-versao",
+  "published_at": "2026-12-06",
+  "author": "teste negativo",
+  "procedures": [
+    {
+      "id": "PROC-012",
+      "title": "Procedimento sintético",
+      "version": "1.0",
+      "team": "TI de Loja",
+      "asset_types": [
+        "CX"
+      ],
+      "keywords": [
+        "teste"
+      ],
+      "text": "Texto sintético de procedimento com tamanho suficiente para a validação."
+    },
+    {
+      "id": "PROC-001",
+      "title": "Reinício do leitor de código de barras do caixa",
+      "version": "0.9",
+      "team": "Manutenção de Frente de Caixa",
+      "asset_types": [
+        "CX"
+      ],
+      "keywords": [
+        "teste"
+      ],
+      "text": "Texto sintético de procedimento com tamanho suficiente para a validação."
+    }
+  ]
+}

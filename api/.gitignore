@@ -1,0 +1,7 @@
+bin/
+obj/
+.local/
+*.db
+*.db-wal
+*.db-shm
+TestResults/

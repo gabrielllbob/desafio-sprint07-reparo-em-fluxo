@@ -1,0 +1,10 @@
+flowchart LR
+  U[Colaborador fictício] --> A[Angular: solicitações e painel]
+  A -->|HTTP / JWT| G[ASP.NET Core: validação e workflow]
+  G --> S[(SQLite: interações e eventos)]
+  G -->|HTTP interno / token| P[FastAPI: consulta e integração IA]
+  C[Procedimentos versionados] -->|Validação e ingestão| I[(SQLite FTS5)]
+  I --> P
+  P --> L[ONNX local]
+  P -. Adaptador opcional .-> M[Gemini API]
+  G --> T[Registro interno de atendimento]

@@ -1,0 +1,17 @@
+Gateway ASP.NET Core — falhas controladas com servidor HTTP de teste e idempotência
+
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Idempotency_survives_gateway_restart [1 s]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Persistent_503_stops_after_max_attempts_and_fails [361 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Ai_down_is_observable_as_failed [6 s]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Same_key_with_different_body_is_conflict [275 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Same_key_and_body_replays_without_duplicating [211 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Concurrent_requests_with_same_key_create_a_single_interaction [602 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Non_transient_errors_are_not_retried(status: 500) [193 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Non_transient_errors_are_not_retried(status: 400) [177 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Non_transient_errors_are_not_retried(status: 422) [146 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Catalog_unavailable_returns_503_problem_after_bounded_retries [176 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Operational_logs_contain_no_question_or_credentials [392 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Transient_503_is_retried_then_answered [244 ms]
+Aprovado Reparo.Api.Tests.RequestWorkflowTests.Timeout_is_retried [2 s]
+
+Total: 13 aprovados.

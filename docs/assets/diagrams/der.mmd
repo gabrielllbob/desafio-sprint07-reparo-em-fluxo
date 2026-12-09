@@ -1,0 +1,81 @@
+%% DER derivado do DDL em api/src/Reparo.Api/Data/RequestStore.cs (gateway) e ai/reparo_ai/corpus.py (IA).
+%% São dois arquivos SQLite independentes; não há chave estrangeira entre eles.
+%% Linhas tracejadas indicam vínculo lógico sem FOREIGN KEY declarada.
+erDiagram
+  requests {
+    TEXT id PK
+    TEXT idempotency_key UK
+    TEXT body_hash
+    TEXT question
+    TEXT asset
+    TEXT status "pending|answered|escalated|failed"
+    TEXT answer
+    TEXT sources_json
+    TEXT ticket_id
+    TEXT provider
+    TEXT lease_token
+    TEXT lease_until
+    TEXT created_at
+    TEXT updated_at
+  }
+  request_events {
+    INTEGER seq PK
+    TEXT request_id FK
+    TEXT type
+    TEXT at
+  }
+  tickets {
+    INTEGER seq PK
+    TEXT id UK
+    TEXT kind "maintenance|review"
+    TEXT asset
+    TEXT status
+    TEXT origin_request_id FK
+    TEXT created_at
+  }
+  requests ||--o{ request_events : "registra"
+  requests ||--o{ tickets : "origina"
+
+  batches {
+    TEXT batch_id PK
+    TEXT source_file
+    TEXT file_sha256
+    TEXT published_at
+    TEXT author
+    TEXT imported_at
+    INTEGER procedure_count
+  }
+  procedure_versions {
+    TEXT id PK
+    TEXT version PK
+    TEXT title
+    TEXT text
+    TEXT team
+    TEXT asset_types
+    TEXT keywords
+    TEXT batch_id FK
+    TEXT content_sha256
+  }
+  current_procedures {
+    TEXT id PK, FK
+    TEXT version FK
+  }
+  ingest_attempts {
+    INTEGER attempt_id PK
+    TEXT at
+    TEXT source_file
+    TEXT file_sha256
+    TEXT batch_id
+    TEXT status
+    TEXT detail
+  }
+  procedures_fts {
+    TEXT id "UNINDEXED"
+    TEXT title
+    TEXT text
+    TEXT keywords
+  }
+  batches ||--o{ procedure_versions : "contém"
+  procedure_versions ||--o| current_procedures : "vigente"
+  batches |o..o{ ingest_attempts : "tentativa (lógico)"
+  current_procedures ||..|| procedures_fts : "indexa (lógico)"
