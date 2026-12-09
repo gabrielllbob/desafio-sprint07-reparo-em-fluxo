@@ -39,11 +39,12 @@ public sealed class RequestWorkflowTests : GatewayTestBase
         """{"question":"","asset":"CX-003"}""",
         """{"question":"   ","asset":"CX-003"}""",
         """{"question":"Posso reiniciar?","asset":"caixa 3"}""",
+        """{"question":"Posso reiniciar?","asset":"ABCDE-003"}""",
         """{"question":"Posso reiniciar?"}""",
         """{"asset":"CX-003"}""",
         "{not json",
         "[]",
-        $$"""{"question":"{{new string('a', 1001)}}","asset":"CX-003"}""",
+        $$"""{"question":"{{new string('a', 601)}}","asset":"CX-003"}""",
     };
 
     [Theory]

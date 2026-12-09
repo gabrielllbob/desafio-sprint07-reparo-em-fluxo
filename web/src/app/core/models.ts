@@ -55,7 +55,7 @@ export type Loadable<T> =
   | { kind: 'error'; message: string }
   | { kind: 'ready'; data: T };
 
-/** Igual ao gateway: `^[A-Z]{2,5}-[0-9]{3}$`. */
-export const ASSET_PATTERN = /^[A-Z]{2,5}-\d{3}$/;
+/** Igual ao gateway e ao serviço de IA: `^[A-Z]{2,4}-[0-9]{3}$`. */
+export const ASSET_PATTERN = /^[A-Z]{2,4}-\d{3}$/;
 export const QUESTION_MIN = 3;
-export const QUESTION_MAX = 1000;
+export const QUESTION_MAX = 600;

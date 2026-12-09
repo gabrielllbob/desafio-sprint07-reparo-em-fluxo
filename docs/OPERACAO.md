@@ -182,7 +182,7 @@ a interface com rede simulada e não é evidência de integração.
 
 ```powershell
 ai\.venv\Scripts\python -m pytest tests\ai -q          # 65 aprovados, 2 ignorados: sem rede e sem modelo
-dotnet test api\Reparo.slnx --nologo                    # 80 aprovados; servidor de teste HTTP no lugar da IA
+dotnet test api\Reparo.slnx --nologo                    # 81 aprovados; servidor de teste HTTP no lugar da IA
 npm --prefix web test                                   # 36 aprovados (Vitest)
 npm --prefix web run build                              # build de produção em web\dist\web
 

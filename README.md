@@ -52,7 +52,7 @@ observação isolada e usou só o lote inicial do catálogo (PROC-001 v1.0); a a
 | Camada | Comando (da raiz) | Resultado |
 |---|---|---|
 | FastAPI | `ai/.venv/Scripts/python -m pytest tests/ai -q` | 65 aprovados, 2 ignorados (inferência real só com `REPARO_RUN_MODEL_TESTS=1`) |
-| Gateway .NET | `dotnet test api/Reparo.slnx --nologo` | 80 aprovados |
+| Gateway .NET | `dotnet test api/Reparo.slnx --nologo` | 81 aprovados |
 | Angular | `npm --prefix web test` e `npm --prefix web run build` | 36 aprovados; build de produção concluído |
 | Navegador | `npm --prefix web run e2e` (serviços ativos, `E2E_PASSCODE`) | 18 aprovados em 47,6 s, gerador `test-double` |
 

@@ -10,10 +10,10 @@ namespace Reparo.Api.Endpoints;
 
 public static partial class GatewayEndpoints
 {
-    public const int MaxQuestionChars = 1000;
+    public const int MaxQuestionChars = 600;
     public const int MaxBodyBytes = 16 * 1024;
 
-    [GeneratedRegex("^[A-Z]{2,5}-[0-9]{3}$")]
+    [GeneratedRegex("^[A-Z]{2,4}-[0-9]{3}$")]
     private static partial Regex AssetPattern();
 
     private static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web);

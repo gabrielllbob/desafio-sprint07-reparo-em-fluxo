@@ -85,12 +85,12 @@ describe('validateDraft', () => {
     expect(validateDraft('CX-003', 'Pergunta válida')).toEqual({ asset: null, question: null });
     expect(validateDraft('cx-003', 'Pergunta válida').asset).toBeNull();
     expect(validateDraft('CX3', 'Pergunta válida').asset).toContain('CX-003');
-    expect(validateDraft('ABCDE-123', 'Pergunta válida').asset).toBeNull();
-    expect(validateDraft('ABCDEF-123', 'Pergunta válida').asset).toBeTruthy();
+    expect(validateDraft('ABCD-123', 'Pergunta válida').asset).toBeNull();
+    expect(validateDraft('ABCDE-123', 'Pergunta válida').asset).toBeTruthy();
     expect(validateDraft('', '').question).toBeTruthy();
     expect(validateDraft('CX-003', 'oi').question).toContain('ao menos');
     expect(validateDraft('CX-003', 'ok?').question).toBeNull();
-    expect(validateDraft('CX-003', 'x'.repeat(1001)).question).toContain('Limite');
+    expect(validateDraft('CX-003', 'x'.repeat(601)).question).toContain('Limite');
   });
 });
 

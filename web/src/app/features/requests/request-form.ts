@@ -18,7 +18,7 @@ export function validateDraft(asset: string, question: string): FormIssues {
       ? 'Informe o código do equipamento.'
       : ASSET_PATTERN.test(a)
         ? null
-        : 'Use 2 a 5 letras, hífen e três dígitos (ex.: CX-003).',
+        : 'Use 2 a 4 letras, hífen e três dígitos (ex.: CX-003).',
     question: !q
       ? 'Descreva a dúvida ou falha.'
       : q.length < QUESTION_MIN

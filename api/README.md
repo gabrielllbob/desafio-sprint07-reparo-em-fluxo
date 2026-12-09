@@ -40,7 +40,7 @@ Erros de configuração citam apenas o nome da variável, nunca o valor.
 |---|---|---|
 | `GET /health` | anônima | `200 {status:"ok"}` (não consulta a IA). |
 | `POST /session` `{passcode}` | anônima, 20/min por IP | `200 {token, expiresAt}`; `400` corpo inválido/vazio; `401` passe incorreto; `429` limite. |
-| `POST /requests` + `Idempotency-Key: <uuid>` `{question, asset}` | JWT | `201` novo (header `Location`); `200` repetição idempotente (`Idempotent-Replayed: true`, mesmo objeto); `409` mesma chave com corpo diferente **ou** ainda em processamento (`Retry-After`); `400` chave ausente/não-UUID, pergunta 3–1000 caracteres, `asset` `^[A-Z]{2,5}-\d{3}$` (normalizado para maiúsculas). |
+| `POST /requests` + `Idempotency-Key: <uuid>` `{question, asset}` | JWT | `201` novo (header `Location`); `200` repetição idempotente (`Idempotent-Replayed: true`, mesmo objeto); `409` mesma chave com corpo diferente **ou** ainda em processamento (`Retry-After`); `400` chave ausente/não-UUID, pergunta 3–600 caracteres, `asset` `^[A-Z]{2,4}-\d{3}$` (normalizado para maiúsculas). |
 | `GET /requests` | JWT | Até 200 atendimentos, mais recentes primeiro. |
 | `GET /requests/{id}` | JWT | Item ou `404`. |
 | `GET /catalog` | JWT | Repasse validado de `GET /catalog` da IA → `[{id,title,version,text,team}]`; `503` após tentativas esgotadas; `502` resposta inválida. |

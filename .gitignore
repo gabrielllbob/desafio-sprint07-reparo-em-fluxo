@@ -23,3 +23,5 @@ __pycache__/
 test-results/
 e2e-report/
 playwright-report/
+*.pdf
+*.docx
