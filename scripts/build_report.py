@@ -56,7 +56,10 @@ def load(revision):
         elif s.startswith('@table|'):
             _, label, *rows = s.split('|')
             tabs += 1
-            blocks.append(('t', f'Quadro {tabs} – {label}', [r.split(';') for r in rows]))
+            cells = [r.split(';') for r in rows]
+            if len({len(r) for r in cells}) != 1:
+                raise ValueError(f'Número de colunas inconsistente: {label}')
+            blocks.append(('t', f'Quadro {tabs} – {label}', cells))
         elif s.startswith('@link|'):
             _, label, p = s.split('|')
             url = REPO if p == '.' else REPO + '/tree/' + revision if p == '@' else base + p
